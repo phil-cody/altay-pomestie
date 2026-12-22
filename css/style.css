@@ -211,7 +211,6 @@ body.gold-preview {
   position: relative;
   min-height: 358px;
   isolation: isolate;
-  view-timeline-name: --gold-title;
 }
 
 .gold__seed {
@@ -261,7 +260,6 @@ body.gold-preview {
   margin-top: max(-166px, -8.65vw);
   aspect-ratio: 1920 / 766;
   overflow: clip;
-  view-timeline-name: --gold-field;
 }
 
 .gold__sky,
@@ -415,30 +413,20 @@ body.gold-preview {
   }
 }
 
-@keyframes gold-drift {
-  from { translate: 0 var(--drift); }
-  to { translate: 0 0; }
-}
-
 @media (prefers-reduced-motion: no-preference) {
-  @supports (animation-timeline: view()) {
-    .gold__seed {
-      --drift: -55px;
-      animation: gold-drift linear both;
-      animation-timeline: --gold-title;
-      animation-range: entry 0% exit 100%;
-    }
+  .gold__seed {
+    translate: 0 calc(min(155px, 18vw) * var(--seed-offset, 0));
+  }
 
-    .gold__sky,
-    .gold__name,
-    .gold__flowers {
-      animation: gold-drift linear both;
-      animation-timeline: --gold-field;
-      animation-range: entry 0% entry 100%;
-    }
+  .gold__sky {
+    translate: 0 calc(26% * var(--sky-offset, 0));
+  }
 
-    .gold__sky { --drift: 14%; }
-    .gold__name { --drift: 20%; }
-    .gold__flowers { --drift: 4%; }
+  .gold__name {
+    translate: 0 calc(-19% * var(--sky-offset, 0));
+  }
+
+  .gold__flowers {
+    translate: 0 calc(48% * var(--flowers-offset, 0));
   }
 }
