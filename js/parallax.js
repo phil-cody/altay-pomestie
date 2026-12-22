@@ -9,12 +9,13 @@
 
   function update() {
     const viewport = window.innerHeight;
-    const titleTop = title.getBoundingClientRect().top;
+    const titleBox = title.getBoundingClientRect();
     const { bottom, height } = field.getBoundingClientRect();
     if (!viewport || !height) return;
 
-    // Семечко возвращается к заголовку до появления текста под ним.
-    const seed = clamp(1 - (viewport - titleTop) / Math.min(380, viewport * 0.75));
+    // Семечко проходит через макетную позицию и продолжает движение над заголовком.
+    const progress = clamp((viewport - titleBox.top) / Math.min(540, viewport));
+    const seed = titleBox.bottom <= 0 ? 0 : 1.6 - 2.25 * progress;
     // В момент появления нижнего края поля все слои совпадают с макетом.
     const distance = bottom - viewport;
     title.style.setProperty('--seed-offset', seed);
