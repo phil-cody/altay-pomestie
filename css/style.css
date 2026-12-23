@@ -419,11 +419,14 @@ body.gold-preview {
   }
 
   .gold__sky {
-    translate: 0 calc(26% * var(--sky-offset, 0));
+    --lift: calc(14% * var(--sky-offset, 0));
+    translate: 0 calc(-1 * var(--lift));
+    /* Сохраняем мягкий переход от белого фона при смещении неба вверх. */
+    mask-image: linear-gradient(transparent var(--lift), black calc(1.8 * var(--lift)));
   }
 
   .gold__name {
-    translate: 0 calc(-19% * var(--sky-offset, 0));
+    translate: 0 calc(-19% * var(--name-offset, 0));
   }
 
   .gold__flowers {

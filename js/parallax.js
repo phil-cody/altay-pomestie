@@ -16,11 +16,14 @@
     // Семечко проходит через макетную позицию и продолжает движение над заголовком.
     const progress = clamp((viewport - titleBox.top) / Math.min(540, viewport));
     const seed = titleBox.bottom <= 0 ? 0 : 1.6 - 2.25 * progress;
-    // В момент появления нижнего края поля все слои совпадают с макетом.
-    const distance = bottom - viewport;
+    // Небо отстаёт от прокрутки, подсолнухи обгоняют её на переднем плане.
+    // Когда поле видно целиком, все смещения равны нулю.
+    const remaining = clamp((bottom - viewport) / height);
+    const sky = 1 - (1 - remaining) ** 3;
     title.style.setProperty('--seed-offset', seed);
-    field.style.setProperty('--sky-offset', clamp(distance / height));
-    field.style.setProperty('--flowers-offset', clamp(distance / (height * 0.65)));
+    field.style.setProperty('--sky-offset', sky);
+    field.style.setProperty('--name-offset', remaining);
+    field.style.setProperty('--flowers-offset', clamp(remaining / 0.65));
   }
 
   function configure() {
