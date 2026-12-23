@@ -293,8 +293,7 @@ body.gold-preview {
 .gold__flowers {
   top: 42.037%;
   height: 58.355%;
-  background: url("../images/sunflowers.png") center / cover no-repeat,
-              url("../images/sunflowers-base.png") center / cover no-repeat;
+  background: url("../images/sunflowers.webp") center / cover no-repeat;
 }
 
 @media (max-width: 1099px) {
