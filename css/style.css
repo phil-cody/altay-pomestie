@@ -365,7 +365,7 @@ body.gold-preview {
   }
 
   .gold__field {
-    margin-top: min(566px, 74vw);
+    margin-top: clamp(32px, 6.25vw, 48px);
     aspect-ratio: 768 / 307;
   }
 
