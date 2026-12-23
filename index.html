@@ -4,11 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Золото рода — Алтайское поместье</title>
-  <link rel="stylesheet" href="css/style.css?v=2">
+  <link rel="stylesheet" href="css/style.css?v=3">
   <script defer src="js/parallax.js"></script>
 </head>
 <body class="gold-preview">
-  <main class="gold gold_compact">
+  <main class="gold">
     <div class="gold__heading gold__inner">
       <nav aria-label="Хлебные крошки">
         <ol>
@@ -70,12 +70,5 @@
       </div>
     </section>
   </main>
-  <script>
-    // Ссылки для сравнения отступов без смены ветки GitHub Pages.
-    const spacing = new URLSearchParams(location.search).get('spacing');
-    if (spacing === 'original' || spacing === 'compact') {
-      document.querySelector('.gold').classList.toggle('gold_compact', spacing === 'compact');
-    }
-  </script>
 </body>
 </html>
