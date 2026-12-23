@@ -365,12 +365,17 @@ body.gold-preview {
 
   .gold__field {
     margin-top: clamp(32px, 6.25vw, 48px);
-    aspect-ratio: 768 / 307;
+    /* Обрезаем края панорамы, сохраняя крупный передний план. */
+    height: clamp(410px, 300px + 30vw, 575px);
+    aspect-ratio: auto;
+    --sky-travel: 21%;
+    --flowers-travel: 78%;
   }
 
   .gold__name {
     width: 88.48%;
-    top: 25%;
+    top: auto;
+    bottom: 56%;
   }
 
   .gold__name img {
@@ -378,12 +383,15 @@ body.gold-preview {
   }
 
   .gold__flowers {
-    top: 41.84%;
-    height: 58.17%;
+    background-position: 56% center;
   }
 }
 
 @media (max-width: 689px) {
+  .gold__flowers {
+    background-position: 64% center;
+  }
+
   .gold__values h2 {
     font-size: clamp(26px, 5.8vw, 40px);
   }
@@ -418,7 +426,7 @@ body.gold-preview {
   }
 
   .gold__sky {
-    --lift: calc(14% * var(--sky-offset, 0));
+    --lift: calc(var(--sky-travel, 14%) * var(--sky-offset, 0));
     translate: 0 calc(-1 * var(--lift));
     /* Сохраняем мягкий переход от белого фона при смещении неба вверх. */
     mask-image: linear-gradient(transparent var(--lift), black calc(1.8 * var(--lift)));
@@ -429,6 +437,6 @@ body.gold-preview {
   }
 
   .gold__flowers {
-    translate: 0 calc(48% * var(--flowers-offset, 0));
+    translate: 0 calc(var(--flowers-travel, 48%) * var(--flowers-offset, 0));
   }
 }
