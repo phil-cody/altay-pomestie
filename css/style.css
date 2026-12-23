@@ -274,11 +274,8 @@ body.gold-preview {
   top: 0;
   height: 100.13%;
   object-fit: cover;
-  /* Вершины на правом краю должны оставаться над подсолнухами. */
+  /* Кроны справа частично скрываются за подсолнухами в конце прокрутки. */
   object-position: right center;
-  --lift: calc(11% + var(--sky-motion, 0%));
-  translate: 0 calc(-1 * var(--lift));
-  mask-image: linear-gradient(transparent var(--lift), black calc(var(--lift) + 10%));
 }
 
 .gold__name {
@@ -378,6 +375,10 @@ body.gold-preview {
     --flowers-travel: 78%;
   }
 
+  .gold__sky {
+    height: 106%;
+  }
+
   .gold__name {
     width: min(88.48%, 820px);
     top: auto;
@@ -424,7 +425,9 @@ body.gold-preview {
   }
 
   .gold__sky {
-    --sky-motion: calc(var(--sky-travel, 14%) * var(--sky-offset, 0));
+    --lift: calc(var(--sky-travel, 14%) * var(--sky-offset, 0));
+    translate: 0 calc(-1 * var(--lift));
+    mask-image: linear-gradient(transparent var(--lift), black calc(var(--lift) + 10%));
   }
 
   .gold__name {
