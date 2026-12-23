@@ -368,8 +368,7 @@ body.gold-preview {
   .gold__field {
     margin-top: clamp(32px, 6.25vw, 48px);
     /* Обрезаем края панорамы, сохраняя крупный передний план. */
-    --field-height: clamp(410px, 300px + 30vw, 575px);
-    height: var(--field-height);
+    height: clamp(410px, 300px + 30vw, 575px);
     aspect-ratio: auto;
     --sky-travel: 12%;
     --flowers-travel: 78%;
@@ -381,8 +380,9 @@ body.gold-preview {
 
   .gold__name {
     width: min(88.48%, 820px);
-    top: auto;
-    bottom: 68%;
+    /* Нижняя линия букв в SVG проходит выше прозрачного поля с тенью. */
+    top: 51%;
+    transform: translate(-50%, -70%);
   }
 
   .gold__name img {
@@ -432,12 +432,6 @@ body.gold-preview {
 
   .gold__name {
     translate: 0 calc(-19% * var(--name-offset, 0));
-  }
-
-  @media (max-width: 1099px) {
-    .gold__name {
-      translate: 0 calc(-0.105 * var(--field-height) * var(--sky-offset, 0));
-    }
   }
 
   .gold__flowers {
